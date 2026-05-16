@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStatus {
+  unseen
+  seen
+  applied
+  rejected
+  interviewing
+}
+
+model Job {
+  id                 Int               @id @default(autoincrement())
+  external_id        String            @unique @db.VarChar(255)
+  company_name       String            @db.VarChar(255)
+  job_title          String            @db.VarChar(255)
+  location           String            @db.VarChar(255)
+  description        String            @db.Text
+  url                String            @db.VarChar(2048)
+  source             String            @db.VarChar(100)
+  posted_at          DateTime
+  fetched_at         DateTime          @default(now())
+  application_status ApplicationStatus @default(unseen)
+
+  @@map("jobs")
+}
